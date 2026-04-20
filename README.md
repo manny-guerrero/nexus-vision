@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NEXUS VISION - Landing Page
 
-## Getting Started
+Landing page premium para captacion de leads de una empresa de instalacion de camaras de seguridad y alarmas.
 
-First, run the development server:
+## Stack tecnico
+
+- Next.js 14 (App Router)
+- TailwindCSS
+- TypeScript
+- SEO tecnico (Metadata API + Open Graph + Schema LocalBusiness)
+
+## Estructura del proyecto
+
+- `app/layout.tsx`: metadata SEO global
+- `app/page.tsx`: entrada principal de la landing
+- `app/api/contact/route.ts`: endpoint del formulario de contacto
+- `components/landing-page.tsx`: composicion de toda la pagina
+- `components/contact-form.tsx`: formulario y validacion
+- `components/whatsapp-float.tsx`: boton flotante de WhatsApp
+- `lib/site-config.ts`: configuracion editable de marca, ciudad y SEO local
+
+## Configuracion local (macOS)
+
+1. Instalar dependencias:
+
+```bash
+npm install
+```
+
+2. Ejecutar en modo desarrollo:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Abrir en navegador:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`http://localhost:3000`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Verificaciones recomendadas:
 
-## Learn More
+```bash
+npm run lint
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Personalizacion rapida
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Edita `lib/site-config.ts` para cambiar:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Ciudad para SEO local (`city`)
+- Telefono y enlace de WhatsApp
+- Mensajes comerciales
+- Keywords locales
 
-## Deploy on Vercel
+## WhatsApp y conversion
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Canal principal: boton CTA principal + boton flotante siempre visible
+- URL preconfigurada:
+  - `https://wa.me/5354755816?text=Hello%2C%20I%20am%20interested%20in%20installing%20security%20cameras%20and%20would%20like%20more%20information`
+- Formulario secundario: `POST /api/contact` con validacion basica
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## SEO local implementado
+
+- Meta title y meta description
+- Open Graph tags
+- Schema markup tipo `LocalBusiness`
+- Jerarquia semantica con `H1` y `H2`
+- Frases objetivo:
+  - `security camera installation in [CITY]`
+  - `home and business alarm systems in [CITY]`
+
+## Preparacion para GitHub
+
+Ejecuta estos comandos en la raiz del proyecto:
+
+```bash
+git init
+git add .
+git commit -m "initial commit"
+git branch -M main
+git remote add origin <repo-url>
+git push -u origin main
+```
+
+## Despliegue en Cloudflare Pages
+
+### Configuracion del proyecto
+
+- Framework preset: `Next.js`
+- Build command: `npm run build`
+- Output directory: `.next`
+
+### Paso a paso
+
+1. Subir el codigo a GitHub (repositorio `nexus-vision`).
+2. Ir a Cloudflare Pages y seleccionar **Create a project**.
+3. Conectar la cuenta de GitHub y seleccionar el repositorio.
+4. Configurar:
+   - Framework: `Next.js`
+   - Build command: `npm run build`
+   - Output directory: `.next`
+5. Guardar y desplegar.
+6. Verificar que el sitio cargue y que el CTA de WhatsApp funcione.
+
+## Checklist de salida a produccion
+
+- [ ] `npm install` sin errores
+- [ ] `npm run dev` funcionando en `localhost:3000`
+- [ ] `npm run lint` sin errores
+- [ ] `npm run build` exitoso
+- [ ] Formulario responde correctamente
+- [ ] Boton de WhatsApp visible y funcional
